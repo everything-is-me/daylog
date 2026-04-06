@@ -1,65 +1,79 @@
-import Image from "next/image";
+import Link from "next/link";
+
+export const metadata = {
+  title: "DayLog | Daily planning made simple",
+  description:
+    "Plan your day, build habits, and manage tasks with DayLog — a modern daily planner for focus and momentum.",
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen bg-stone-950 text-white">
+      <div className="mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-6 py-12 sm:px-8 lg:px-12">
+        <div className="grid gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <section className="max-w-2xl">
+            <p className="text-sm uppercase tracking-[0.32em] text-cyan-300">
+              DayLog
+            </p>
+            <h1 className="mt-6 text-5xl font-semibold tracking-tight text-white sm:text-6xl">
+              Bring your habits, goals, and tasks into one calm daily flow.
+            </h1>
+            <p className="mt-6 max-w-2xl text-base leading-8 text-stone-300 sm:text-lg">
+              Get organized with a single workspace designed for consistent progress. Stay focused,
+              complete more, and discover what makes each day meaningful.
+            </p>
+
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+              <Link
+                href="/signup"
+                className="inline-flex w-full items-center justify-center rounded-none bg-cyan-500 px-5 py-3 text-sm font-semibold text-stone-950 transition hover:bg-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 sm:w-auto"
+              >
+                Create account
+              </Link>
+              <Link
+                href="/login"
+                className="inline-flex w-full items-center justify-center rounded-none border border-stone-600 bg-transparent px-5 py-3 text-sm font-semibold text-stone-100 transition hover:border-stone-400 hover:text-white sm:w-auto"
+              >
+                Log in
+              </Link>
+            </div>
+          </section>
+
+          <section className="rounded-none border border-stone-800 bg-stone-900/90 p-8 shadow-lg shadow-black/20">
+            <div className="space-y-6">
+              <div>
+                <p className="text-sm uppercase tracking-[0.25em] text-cyan-300">What you can do</p>
+                <h2 className="mt-4 text-2xl font-semibold text-white">
+                  A clearer day starts with better habits.
+                </h2>
+              </div>
+
+              <div className="grid gap-4">
+                <div className="rounded-none border border-stone-800 bg-stone-950/80 p-5">
+                  <p className="text-sm font-semibold text-white">Track habits</p>
+                  <p className="mt-2 text-sm leading-6 text-stone-400">
+                    Build consistency with daily check-ins and habit streaks.
+                  </p>
+                </div>
+
+                <div className="rounded-none border border-stone-800 bg-stone-950/80 p-5">
+                  <p className="text-sm font-semibold text-white">Plan tasks</p>
+                  <p className="mt-2 text-sm leading-6 text-stone-400">
+                    Keep your most important work visible and move through it with confidence.
+                  </p>
+                </div>
+
+                <div className="rounded-none border border-stone-800 bg-stone-950/80 p-5">
+                  <p className="text-sm font-semibold text-white">Measure goals</p>
+                  <p className="mt-2 text-sm leading-6 text-stone-400">
+                    Watch long-term progress unfold without losing sight of today.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }

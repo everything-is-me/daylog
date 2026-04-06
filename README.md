@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## DayLog
 
-## Getting Started
+npx create-next-app@latest
 
-First, run the development server:
+npx shadcn@latest init
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+npx shadcn@latest add button sheet card dialog badge input label tabs calendar
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+npm install @supabase/supabase-js @supabase/ssr
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+npm install zustand @tanstack/react-query
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+npm install @dnd-kit/core @dnd-kit/modifiers @dnd-kit/utilities
 
-## Learn More
+npm install recharts
 
-To learn more about Next.js, take a look at the following resources:
+npm install date-fns rrule
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+npm install lucide-react
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Execute daylog in supabase
 
-## Deploy on Vercel
+npx supabase login
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+// npx supabase gen types typescript --project-id YOUR_PROJECT_ID > src/types/database.types.ts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+npx supabase gen types typescript --project-id tlwpihzayuqlejuhcypr > src/types/database.types.ts
+
+// Setup BrowserClient, ServerClient and middleware,
+lib/supabase/client.ts, lib/supabase/server.ts, middleware.ts
+
+// Setup SignUp and Login Pages
+app/(auth)/layout.tsx
+app/(auth)/signup/page.ts
+app/(auth)/login/page.tsx
+app/auth/callback/route.ts
+
+Google OAuth Setup
+
+Landing Page, Done
+
